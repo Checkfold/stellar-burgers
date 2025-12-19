@@ -9,8 +9,11 @@ export type BurgerIngredientsUIProps = {
   titleBunRef: RefObject<HTMLHeadingElement>;
   titleMainRef: RefObject<HTMLHeadingElement>;
   titleSaucesRef: RefObject<HTMLHeadingElement>;
-  bunsRef: (node?: Element | null | undefined) => void;
-  mainsRef: (node?: Element | null | undefined) => void;
-  saucesRef: (node?: Element | null | undefined) => void;
-  onTabClick: (val: string) => void;
+  bunsRef: (node?: Element | null) => void;
+  mainsRef: (node?: Element | null) => void;
+  saucesRef: (node?: Element | null) => void;
+  onTabClick: (val: TTabMode) => void;
+
+  /** ✅ ФУНКЦИЯ ДОБАВЛЕНИЯ ИНГРЕДИЕНТА В КОНСТРУКТОР */
+  onAddIngredient: (ingredient: TIngredient) => void;
 };

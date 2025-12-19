@@ -13,10 +13,13 @@ p {
 
 .tab {
   width: 120px;
+  
 }
 
 .content {
   overflow-y: scroll;
+  height: 700px;
+  scrollbar-width: thin;
 }
 
 .menu {
@@ -25,6 +28,7 @@ p {
   margin: 0;
   padding: 0;
   text-align: center;
+  
 }
 
 .categories {
@@ -32,4 +36,7 @@ p {
   font-weight: bold;
   font-size: 24px;
   line-height: 30px;
+  
 }
+
+

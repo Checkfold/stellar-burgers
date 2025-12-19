@@ -10,5 +10,7 @@ export type ProfileUIProps = {
   handleSubmit: (e: SyntheticEvent) => void;
   handleCancel: (e: SyntheticEvent) => void;
   handleInputChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  updateUserError?: string;
+  updateUserError?: string; // переименуем errorText в updateUserError
+  handleLogout?: () => void;
+  loading?: boolean; // добавляем
 };
