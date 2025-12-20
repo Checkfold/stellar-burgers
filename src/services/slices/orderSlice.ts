@@ -1,7 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { orderBurgerApi } from '../../utils/burger-api';
+import { orderBurgerApi, getOrderByNumberApi } from '../../utils/burger-api';
 import { TOrder } from '../../utils/types';
-import { getCookie } from '../../utils/cookie';
 
 type TOrderState = {
   order: TOrder | null;
@@ -39,9 +38,19 @@ export const createOrder = createAsyncThunk(
       return response.order;
     } catch (error: any) {
       console.error('ОШИБКА при создании заказа:', error);
-      console.error('Сообщение ошибки:', error.message);
-      console.error('Полная ошибка:', error);
       return rejectWithValue(error.message || 'Ошибка создания заказа');
+    }
+  }
+);
+
+export const fetchOrderByNumber = createAsyncThunk(
+  'order/fetchOrderByNumber',
+  async (orderNumber: number, { rejectWithValue }) => {
+    try {
+      const data = await getOrderByNumberApi(orderNumber);
+      return data.orders[0];
+    } catch (error: any) {
+      return rejectWithValue(error.message || 'Не удалось получить заказ');
     }
   }
 );
@@ -66,26 +75,32 @@ const orderSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(createOrder.pending, (state) => {
-        console.log('createOrder.pending: начинаю загрузку');
         state.loading = true;
         state.error = null;
       })
       .addCase(createOrder.fulfilled, (state, action) => {
-        console.log(
-          'createOrder.fulfilled: заказ создан',
-          action.payload?.number
-        );
         state.loading = false;
         state.order = action.payload;
         state.orderNumber = action.payload?.number || null;
       })
       .addCase(createOrder.rejected, (state, action) => {
-        console.log('createOrder.rejected: ошибка', action.payload);
         state.loading = false;
         state.error = (action.payload as string) || 'Ошибка создания заказа';
-        setTimeout(() => {
-          state.error = null;
-        }, 5000);
+      })
+
+      .addCase(fetchOrderByNumber.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchOrderByNumber.fulfilled, (state, action) => {
+        state.loading = false;
+        state.order = action.payload;
+        state.orderNumber = action.payload?.number || null;
+      })
+      .addCase(fetchOrderByNumber.rejected, (state, action) => {
+        state.loading = false;
+        state.error =
+          (action.payload as string) || 'Ошибка загрузки данных заказа';
       });
   }
 });
